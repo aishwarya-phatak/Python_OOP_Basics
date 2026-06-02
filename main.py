@@ -1,16 +1,40 @@
-# This is a sample Python script.
+from Employee1 import Employee1
+from Person import Person
+from Student import Student
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+person1 = Person("Pooja",23,"Female")
+person1.display()
+
+print("\n --------------- \n")
+employee1 = Employee1(1234,
+                      345354.3,
+                      "Dhanashri",
+                      23,
+                      "Female")
+employee1.display()
+
+employee1.dob = "12/12/1987"
+employee1.emp_salary =  676679.6
+employee1.display()
+
+print("\n ---------- \n")
+print(f"is instance {isinstance(person1,Person)}")
+print(f"is instance {isinstance(employee1,Employee1)}")
+print(f"is instance {isinstance(employee1,Person)}")
+
+student = Student(1234,
+                  78078,
+                  "Pranita",
+                  23,
+                  "Female")
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+#polymorphism
+#A generic method with name as "introduce", which will behave according to the argument passed to it or object passed
+def introduce(x):
+    x.display()
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+print("\n ------------ \n")
+introduce(person1)
+introduce(employee1)
+introduce(student)
